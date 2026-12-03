@@ -1092,6 +1092,37 @@ h4 {
       transform: scale(1.025);
     }
   }
+
+  @media (min-width: 45.01rem) and (hover: hover) and (pointer: fine) {
+    .hero-art::before {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: radial-gradient(ellipse 36% 36% at var(--glow-x, 60%) var(--glow-y, 50%), rgb(255 131 69 / 26%), transparent);
+      mix-blend-mode: screen;
+      opacity: 0;
+      transition: opacity .28s ease-out;
+      content: "";
+    }
+
+    .hero-inner.is-pointer-active .hero-art::before {
+      opacity: 1;
+    }
+
+    .hero-art img {
+      transform: translate(var(--art-x, 0px), var(--art-y, 0px));
+      transition: transform .28s ease-out;
+    }
+
+    .hero .button-primary {
+      transition: background-color .16s ease, transform .18s ease-out, box-shadow .18s ease-out;
+    }
+
+    .hero .button-primary:is(:hover, :focus-visible) {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 18px rgb(255 132 81 / 26%);
+    }
+  }
 }
 
 @keyframes fade-up {
